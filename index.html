@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FileForge | Universal File Converter</title>
+    <link rel="stylesheet" href="./data/style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./data/icon/icon.png">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                <span>FileForge</span>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </header>
+
+        <main class="main">
+            <h1 class="title">Convert <span class="gradient-text">Anything</span> to Anything</h1>
+            <p class="subtitle">Images, Videos, Audio — All in One Place</p>
+
+            <div class="category-selector">
+                <button class="category-btn active" data-category="image">
+                    <i class="fas fa-image"></i> Images
+                </button>
+                <button class="category-btn" data-category="video">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="category-btn" data-category="audio">
+                    <i class="fas fa-music"></i> Audio
+                </button>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <p class="upload-text">Drag & drop your file here or <span class="browse-link">browse</span></p>
+                <p class="upload-hint" id="uploadHint">PNG, JPG, WEBP, GIF, MP4, MP3, WAV, WEBM up to 50MB</p>
+                <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;">
+            </div>
+
+            <div class="options-panel" id="optionsPanel" style="display: none;">
+              
+                <div class="format-section">
+                    <label>Convert to</label>
+                    <div class="format-buttons" id="formatButtons"></div>
+                </div>
+
+                <div class="quality-section" id="qualitySection">
+                    <label>Quality: <span id="qualityValue">85</span>%</label>
+                    <input type="range" id="qualityRange" min="20" max="100" value="85">
+                </div>
+
+                <div class="video-options" id="videoOptions" style="display: none;">
+                    <div class="option-group">
+                        <label>Resolution</label>
+                        <select id="resolutionSelect">
+                            <option value="original">Original</option>
+                            <option value="1920x1080">1080p (1920x1080)</option>
+                            <option value="1280x720">720p (1280x720)</option>
+                            <option value="854x480">480p (854x480)</option>
+                            <option value="640x360">360p (640x360)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Frame Rate</label>
+                        <select id="framerateSelect">
+                            <option value="original">Original</option>
+                            <option value="60">60 fps</option>
+                            <option value="30">30 fps</option>
+                            <option value="24">24 fps</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="audio-options" id="audioOptions" style="display: none;">
+                    <div class="option-group">
+                        <label>Bitrate</label>
+                        <select id="bitrateSelect">
+                            <option value="320">320 kbps (Best)</option>
+                            <option value="192">192 kbps (High)</option>
+                            <option value="128" selected>128 kbps (Normal)</option>
+                            <option value="64">64 kbps (Low)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>Channels</label>
+                        <select id="channelsSelect">
+                            <option value="stereo">Stereo</option>
+                            <option value="mono">Mono</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="resize-options" id="resizeOptions" style="display: none;">
+                    <label>
+                        <input type="checkbox" id="resizeCheckbox"> Resize Image
+                    </label>
+                    <div class="resize-inputs" style="display: none;">
+                        <input type="number" id="widthInput" placeholder="Width" step="10">
+                        <span>x</span>
+                        <input type="number" id="heightInput" placeholder="Height" step="10">
+                        <button id="keepRatioBtn">Keep Ratio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="files-list" id="filesList"></div>
+
+            <div class="convert-btn-wrapper">
+                <button class="convert-btn" id="convertBtn" disabled>
+                    <i class="fas fa-magic"></i>
+                    Start Conversion
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Coded By <strong>SeYeD AmiR</strong> With <i class="fas fa-heart" style="color: #ff4d4d;"></i></p>
+            <a href="https://github.com/seyedamirfatemi" target="_blank" class="github-link">
+                <i class="fab fa-github"></i> github.com/seyedamirfatemi
+            </a>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.6/dist/umd/ffmpeg.js"></script>
+    <script src="./data/app/script.js"></script>
+</body>
+</html>
